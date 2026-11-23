@@ -4,10 +4,13 @@ const ctx = canvas.getContext("2d");
 const backgroundColor = (canvas.style.backgroundColor = "black");
 
 const cL = (canvas.width = canvas.height = 600);
-const particles = [];
+const fireworks = [];
 
 let deltaTime = 0;
 let previousTime = 0;
+
+const g = new vec2(0, 1000);
+const fireworkCount = 10;
 
 function clearCanvas() {
     ctx.clearRect(0, 0, cL, cL);
@@ -16,7 +19,9 @@ function clearCanvas() {
 }
 
 function setup() {
-    particles.push(new Particle(300, cL));
+    for (let i = 0; i < fireworkCount; i++) {
+        fireworks.push(new Firework(cL, cL, g));
+    }
 }
 
 function render(currentTime) {
@@ -26,9 +31,9 @@ function render(currentTime) {
 
     clearCanvas();
 
-    for (let particle of particles) {
-        particle.update(deltaTime, cL);
-        particle.draw(ctx);
+    for (let firework of fireworks) {
+        firework.update(deltaTime);
+        firework.draw(ctx);
     }
 
     requestAnimationFrame(render);
