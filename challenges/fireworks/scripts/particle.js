@@ -10,7 +10,7 @@ const colors = [
 ];
 
 class Particle {
-    constructor(x = 0, y = 0, size = 5, color = "white") {
+    constructor(x = 0, y = 0, size = 3, color = "white") {
         // Position data
         this.pos = new vec2(x, y);
         this.vel = new vec2(
@@ -19,25 +19,27 @@ class Particle {
         );
         this.acc = new vec2(0, 0);
 
+        // reset
         this.startingVel = this.vel;
+
+        // Tracking the trail
+        this.previousPositions = [];
 
         // Visual Data
         this.size = size;
         this.color = color;
+        this.trailLength = 100;
     }
 
     update(deltaTime, canvasHeight) {
-        console.log(this.acc);
+        this.previousPositions.push(this.pos);
+        if (this.previousPositions.length > this.trailLength) {
+            this.previousPositions = this.previousPositions.slice(1);
+        }
+
         this.vel = this.vel.add(this.acc.multiply(deltaTime));
         this.pos = this.pos.add(this.vel.multiply(deltaTime));
         this.acc = this.acc.multiply(0);
-
-        // Respawn
-        if (this.vel.y > 0) {
-            const newX = Math.floor(Math.random() * canvasHeight);
-            const newPos = new vec2(newX, canvasHeight);
-            this.reset(newPos, this.startingVel);
-        }
     }
 
     applyForce(force, deltaTime) {
@@ -54,6 +56,17 @@ class Particle {
             this.size,
             this.size,
         );
+
+        ctx.globalAlpha = 0.5;
+
+        for (let prev of this.previousPositions) {
+            ctx.fillRect(
+                prev.x - halfSize / 2,
+                prev.y - halfSize / 2,
+                this.size / 2,
+                this.size / 2,
+            );
+        }
     }
 
     setPos(vec) {
