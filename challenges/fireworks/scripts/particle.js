@@ -29,6 +29,8 @@ class Particle {
         this.size = size;
         this.color = color;
         this.trailLength = 100;
+
+        this.alpha = 0.5;
     }
 
     update(deltaTime, canvasHeight) {
@@ -50,6 +52,7 @@ class Particle {
         const halfSize = this.size / 2;
 
         ctx.fillStyle = this.color;
+        ctx.globalAlpha = this.alpha;
         ctx.fillRect(
             this.pos.x - halfSize,
             this.pos.y - halfSize,
@@ -57,7 +60,7 @@ class Particle {
             this.size,
         );
 
-        ctx.globalAlpha = 0.5;
+        ctx.globalAlpha = this.alpha / 2;
 
         for (let prev of this.previousPositions) {
             ctx.fillRect(
@@ -85,6 +88,7 @@ class Particle {
     }
 
     reset(newPos, newVel) {
+        this.alpha = 1;
         this.setPos(newPos);
         this.setVel(newVel);
         this.color = colors[Math.floor(Math.random() * colors.length)];

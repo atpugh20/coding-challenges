@@ -15,15 +15,17 @@ class Firework {
         this.explodeTime = 1;
         this.explodingFor = 0;
         this.explodeSpread = 1000;
+
     }
 
     update(deltaTime) {
         if (this.exploded) {
+
+            this.explodingFor += deltaTime;
+            this.firework.alpha *= 0.985;
             if (this.explodingFor > this.explodeTime) {
                 this.particles.length = 0;
                 this.reset();                
-            } else {
-                this.explodingFor += deltaTime;
             }
         } else {
             this.firework.applyForce(this.gravity, deltaTime);
@@ -35,6 +37,9 @@ class Firework {
         }
         
         for (let p of this.particles) {
+            if (this.exploded) {
+                p.alpha *= 0.985;
+            }
             p.applyForce(this.gravity, deltaTime);
             p.update(deltaTime, this.canvasHeight);
             p.vel = p.vel.multiply(0.95);
@@ -64,6 +69,11 @@ class Firework {
         const newX = Math.floor(Math.random() * this.canvasHeight);
         const newPos = new vec2(newX, this.canvasHeight);
         this.firework.reset(newPos, this.firework.startingVel);
+    }
+
+    respawn() {
+        this.explodingFor = 0;
+        this.reset();
     }
 
     draw(ctx) {
