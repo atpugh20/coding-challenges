@@ -10,12 +10,12 @@ const colors = [
 ];
 
 class Particle {
-    constructor(x = 0, y = 0, size = 3, color = "white") {
+    constructor(x = 0, y = 0, size = 3, color = colors[Math.floor(Math.random() * colors.length)]) {
         // Position data
         this.pos = new vec2(x, y);
         this.vel = new vec2(
             Math.floor(Math.random() * 200) - 100,
-            Math.floor(Math.random() * -200) - 800,
+            Math.floor(Math.random() * -600) - 200,
         );
         this.acc = new vec2(0, 0);
 
@@ -88,6 +88,7 @@ class Particle {
     }
 
     reset(newPos, newVel) {
+        this.previousPositions = [];
         this.alpha = 1;
         this.setPos(newPos);
         this.setVel(newVel);

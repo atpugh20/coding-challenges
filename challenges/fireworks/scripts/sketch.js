@@ -9,8 +9,8 @@ const fireworks = [];
 let deltaTime = 0;
 let previousTime = 0;
 
-const g = new vec2(0, 1000);
-const fireworkCount = 3;
+const g = new vec2(0, 500);
+const fireworkCount = 8;
 
 function clearCanvas() {
     ctx.clearRect(0, 0, cL, cL);
@@ -29,14 +29,18 @@ function render(currentTime) {
     deltaTime = (currentTime - previousTime) / 1000;
     previousTime = currentTime;
 
+    // Rendering
     clearCanvas();
 
     for (let firework of fireworks) {
         firework.update(deltaTime);
+
+        // Update position of each explosion particle
         for (let p of firework.particles) {
             p.update(deltaTime);
             p.draw(ctx);
         }
+
         firework.draw(ctx);
     }
 

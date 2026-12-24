@@ -11,26 +11,30 @@ class Firework {
         this.canvasHeight = canvasHeight;
         this.exploded = false;
 
+        this.respawnOdds = 0.1;
+
         this.particleNum = 50;
         this.explodeTime = 1;
         this.explodingFor = 0;
         this.explodeSpread = 1000;
-
     }
 
     update(deltaTime) {
+        // Handling the explosion updates
         if (this.exploded) {
-
             this.explodingFor += deltaTime;
             this.firework.alpha *= 0.985;
             if (this.explodingFor > this.explodeTime) {
                 this.particles.length = 0;
-                this.reset();                
+                this.respawn();
             }
+        // Pre explosion updates
         } else {
             this.firework.applyForce(this.gravity, deltaTime);
             this.firework.update(deltaTime, this.canvasHeight);
-        if (this.firework.vel.y >= 0) {
+            
+            // If the y velocity is 0, then explode
+            if (this.firework.vel.y >= 0) {
                 this.exploded = true;
                 this.explode();
             }
@@ -47,6 +51,9 @@ class Firework {
     }
 
     explode() {
+        this.firework.previousPositions = [];  // remove trail for main firework
+        
+        // Create the particles for the explosion
         for (let i = 0; i < this.particleNum; i++) {
             let p = new Particle(
                     this.firework.pos.x, 
@@ -54,7 +61,7 @@ class Firework {
                     this.firework.size, 
                     this.firework.color
                 );
-
+            // Set random velocity for each explosion particle
             p.setVel(new vec2(
                 Math.floor(Math.random() * (this.explodeSpread) - this.explodeSpread / 2),
                 Math.floor(Math.random() * (this.explodeSpread) - this.explodeSpread / 2)
@@ -72,8 +79,9 @@ class Firework {
     }
 
     respawn() {
-        this.explodingFor = 0;
-        this.reset();
+        if (Math.random() < this.respawnOdds) {
+            this.reset();
+        }
     }
 
     draw(ctx) {
