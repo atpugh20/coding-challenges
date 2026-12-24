@@ -14,7 +14,7 @@ class Firework {
         this.respawnOdds = 0.1;
 
         this.particleNum = 50;
-        this.explodeTime = 1;
+        this.explodeTime = 2;
         this.explodingFor = 0;
         this.explodeSpread = 1000;
     }
