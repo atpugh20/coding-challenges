@@ -16,7 +16,7 @@ class Firework {
         this.particleNum = 50;
         this.explodeTime = 2;
         this.explodingFor = 0;
-        this.explodeSpread = 1000;
+        this.explodeSpread = 500;
     }
 
     update(deltaTime) {
