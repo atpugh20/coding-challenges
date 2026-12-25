@@ -13,14 +13,14 @@ const g = new vec2(0, 500);
 const fireworkCount = 8;
 
 function clearCanvas() {
-    ctx.clearRect(0, 0, cL, cL);
+    ctx.clearRect(0, 0, canvasLength, canvasLength);
     ctx.fillStyle = backgroundColor;
-    ctx.fillRect(0, 0, cL, cL);
+    ctx.fillRect(0, 0, canvasLength, canvasLength);
 }
 
 function setup() {
     for (let i = 0; i < fireworkCount; i++) {
-        fireworks.push(new Firework(cL, cL, g));
+        fireworks.push(new Firework(canvasLength, canvasLength, g));
     }
 }
 

@@ -38,4 +38,29 @@ class vec2 {
     normalize() {
         return this.divide(this.length());
     }
+
+    distanceBetween(vec) {
+        const xDelta = this.x - vec.x;
+        const yDelta = this.y - vec.y;
+
+        return Math.sqrt(xDelta * xDelta + yDelta * yDelta);
+    }
+
+    vectorBetween(vec) {
+        return vec.subtract(this);
+    }
+
+    moveToward(vec) {
+        return vectorBetween(this, vec).normalize();
+    }
+}
+
+function distanceBetween(v1, v2) {
+    const xDelta = v1.x - v2.x;
+    const yDelta = v1.y - v2.y;
+    return Math.sqrt(xDelta * xDelta + yDelta * yDelta);
+}
+
+function vectorBetween(v1, v2) {
+    return v2.subtract(v1);
 }

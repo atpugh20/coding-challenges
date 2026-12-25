@@ -1,0 +1,13 @@
+html {
+    background-color: rgb(25,25,25);
+}
+
+.canvas-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.canvas {
+    background-color: black;
+}
