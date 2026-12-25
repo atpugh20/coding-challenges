@@ -37,14 +37,7 @@ class vec2 {
 
     normalize() {
         return this.divide(this.length());
-    }
-
-    distanceBetween(vec) {
-        const xDelta = this.x - vec.x;
-        const yDelta = this.y - vec.y;
-
-        return Math.sqrt(xDelta * xDelta + yDelta * yDelta);
-    }
+    } 
 
     vectorBetween(vec) {
         return vec.subtract(this);
