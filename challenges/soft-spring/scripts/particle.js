@@ -1,8 +1,8 @@
 class Particle {
     constructor(x, y, radius, color) {
-        this.pos        = new Vector(x, y);
-        this.vel        = new Vector(0, 0);
-        this.acc        = new Vector(0, 0);
+        this.pos        = new vec2(x, y);
+        this.vel        = new vec2(0, 0);
+        this.acc        = new vec2(0, 0);
         this.color      = color;
         this.radius     = radius;
         this.mass       = 1;
@@ -17,17 +17,17 @@ class Particle {
     }
 
     applyForce(force) {
-        let f = new Vector(force.x, force.y);
-        f.div(this.mass);
-        this.acc.add(f);
+        let f = new vec2(force.x, force.y);
+        f = f.divide(this.mass);
+        this.acc = this.acc.add(f);
     }
 
     update() {
         if (!this.locked) {
-            this.vel.add(this.acc);
-            this.pos.add(this.vel);
-            this.acc.mult(0);
-            this.vel.mult(0.99);
+            this.vel = this.vel.add(this.acc);
+            this.pos = this.pos.add(this.vel);
+            this.acc = this.acc.multiply(0);
+            this.vel = this.vel.multiply(0.99);
         }
     }
 };

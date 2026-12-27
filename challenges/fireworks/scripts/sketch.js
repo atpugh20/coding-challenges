@@ -3,7 +3,7 @@ const ctx = canvas.getContext("2d");
 
 const backgroundColor = (canvas.style.backgroundColor = "black");
 
-const cL = (canvas.width = canvas.height = 600);
+const canvasLength = (canvas.width = canvas.height = 600);
 const fireworks = [];
 
 let deltaTime = 0;

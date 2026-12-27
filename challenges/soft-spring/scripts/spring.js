@@ -8,12 +8,12 @@ class Spring {
     }
 
     update() {
-        let force = new Vector(this.b.pos.x - this.a.pos.x, this.b.pos.y - this.a.pos.y); 
-        let x = force.mag() - this.restLength;  
-        force.normalize();
-        force.mult(this.k * x);
+        let force = new vec2(this.b.pos.x - this.a.pos.x, this.b.pos.y - this.a.pos.y); 
+        let x = force.length() - this.restLength;  
+        force = force.normalize();
+        force = force.multiply(this.k * x);
         this.a.applyForce(force);
-        force.mult(-1);
+        force = force.multiply(-1);
         this.b.applyForce(force);
     }
 

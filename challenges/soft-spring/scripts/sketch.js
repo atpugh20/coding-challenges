@@ -42,7 +42,7 @@ function trackMouse(e) {
 }
 
 function setup() {
-    gravity = new Vector(0, g);
+    gravity = new vec2(0, g);
     for (let i = 0; i < ParticleCount; ++i) {
         particles.push(new Particle((cL / 2) + i * 2, cL / 2, ParticleRadius, ParticleColor));
         if (i != 0) {
@@ -75,7 +75,7 @@ function draw() {
     if (mouseDown) {
         tail.pos.x = mousePos.x;
         tail.pos.y = mousePos.y;
-        tail.vel.mult(0);
+        tail = tail.vel.multiply(0);
         tail.update();
     }
 
