@@ -1,0 +1,11 @@
+.canvas-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 50px;
+}
+
+canvas {
+    background-color: black;
+    height: 600px;
+    width: 600px;
+}

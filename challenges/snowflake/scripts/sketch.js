@@ -1,7 +1,8 @@
 const canvas = document.getElementById("canvas");
 const ctx = canvas.getContext("2d");
+const canvasLength = window.innerWidth < 800 ? 300 : 600; // Canvas Dimensions
 
-const canvasLength = canvas.height = canvas.width = 600;
+canvas.height = canvas.width = canvasLength;
 const half = canvasLength / 2;
 const canvasColor = canvas.style.backgroundColor = "black";
 
